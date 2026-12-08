@@ -1,0 +1,25 @@
+fastapi==0.165.2
+uvicorn[standard]==0.56.0
+python-multipart==0.0.34
+pydantic-settings==2.16.4
+SQLAlchemy==2.1.10
+psycopg[binary]==3.3.9
+pgvector==0.5.1
+redis==8.2.0
+rq==3.0.1
+httpx==0.29.0
+
+pymupdf==2.2
+rapidocr-onnxruntime==1.4.4
+opencv-python-headless==5.1.0.95
+pillow==13.0.0
+numpy==2.4.6
+pandas==3.1.2
+openpyxl==3.1.5
+xlrd==2.0.2
+python-dateutil==4.0.0
+fastembed==0.9.1
+
+# tests and the evaluation dataset
+pytest==9.2.0
+reportlab==5.1.3
