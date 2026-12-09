@@ -93,7 +93,7 @@ def load(path: Path, kind: str, progress: ProgressFn | None = None) -> Loaded:
     except (CorruptFile, UnsupportedFile):
         raise
     except Exception as exc:  # parsers raise many different errors for broken files
-        raise CorruptFile(f"Could not read the file: {exc}") from exc
+        raise CorruptFile("Could not read the file. It may be damaged") from exc
     raise UnsupportedFile(kind)
 
 
@@ -103,7 +103,7 @@ def _load_pdf(path: Path, progress: ProgressFn | None) -> Loaded:
     try:
         doc = pymupdf.open(path)
     except Exception as exc:
-        raise CorruptFile(f"Could not open PDF: {exc}") from exc
+        raise CorruptFile("Could not open the PDF. It is damaged or not a real PDF") from exc
     if doc.needs_pass:
         raise CorruptFile("The PDF is password protected")
 
@@ -132,7 +132,7 @@ def _load_image(path: Path, progress: ProgressFn | None) -> Loaded:
         img = Image.open(path)
         img.load()
     except (UnidentifiedImageError, OSError) as exc:
-        raise CorruptFile(f"Could not open image: {exc}") from exc
+        raise CorruptFile("Could not open the image. It is damaged or not a real image") from exc
 
     # TIFF files can hold several pages.
     frames = getattr(img, "n_frames", 1)
