@@ -1,6 +1,6 @@
 # Test results
 
-Run on 2026-12-08 with `pytest -v` from `backend/` (Windows 11, Python 3.11).
+Run on 2026-12-10 with `pytest -v` from `backend/` (Windows 11, Python 3.11).
 
 ```
 tests/test_api.py::test_health  ok
@@ -16,6 +16,7 @@ tests/test_api.py::test_semantic_search_returns_ranked_results  ok
 tests/test_api.py::test_cross_check_endpoint  ok
 tests/test_api.py::test_reprocess_failed_endpoint  ok
 tests/test_api.py::test_api_key_is_enforced_when_configured  ok
+tests/test_api.py::test_reset_is_off_by_default_and_clears_everything_when_on  ok
 tests/test_extract.py::test_rules_on_a_digital_invoice  ok
 tests/test_extract.py::test_rules_on_ocr_text_without_spaces  ok
 tests/test_extract.py::test_missing_values_stay_empty  ok
@@ -67,5 +68,5 @@ tests/test_validate.py::test_duplicates_are_flagged_on_both_copies  ok
 tests/test_validate.py::test_ledger_row_matching_a_pdf_is_not_a_duplicate  ok
 tests/test_validate.py::test_cross_check_finds_ledger_disagreement  ok
 
-63 passed, 2 warnings in 19.73s
+64 passed, 2 warnings in 17.03s
 ```

@@ -22,6 +22,8 @@ class Settings(BaseSettings):
 
     # Optional. When set, every request must send it in the X-API-Key header.
     api_key: str = ""
+    # Shows a "Reset demo" button that deletes every document. Off by default; only for demos.
+    allow_reset: bool = False
     cors_origins: str = "http://localhost:3000"
 
     # Extraction: "gemini", "openai" or "none" (rules only).

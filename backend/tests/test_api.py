@@ -130,3 +130,13 @@ def test_api_key_is_enforced_when_configured(client, monkeypatch):
     monkeypatch.setattr(settings, "api_key", "secret")
     assert client.get("/api/stats").status_code == 401
     assert client.get("/api/stats", headers={"X-API-Key": "secret"}).status_code == 200
+
+
+def test_reset_is_off_by_default_and_clears_everything_when_on(client, monkeypatch):
+    assert client.get("/api/health").json()["reset"] is False
+    assert client.post("/api/reset").status_code == 403
+
+    client.post("/api/documents", files=[("files", ("r.pdf", digital_pdf(invoice()), "application/pdf"))])
+    monkeypatch.setattr(settings, "allow_reset", True)
+    assert client.post("/api/reset").status_code == 200
+    assert client.get("/api/stats").json()["documents"] == 0

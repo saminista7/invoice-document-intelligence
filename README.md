@@ -18,7 +18,7 @@ Built for the Care Guide AI Engineer assignment.
 | 4. Backend API | FastAPI. Upload, status, results, search, corrections and reprocessing. OCR and extraction run in background workers (Redis + RQ). |
 | 5. Database and search | PostgreSQL with pgvector: metadata, text, results, issues, history and embeddings. Keyword filters plus semantic search with a local embedding model. |
 | 6. Frontend | Next.js. Multi-file upload, live progress, review and correct values, search, cross-check. |
-| 7. Testing and evaluation | 63 automated tests. An evaluation script measures accuracy, speed, success and failure rates on a labelled dataset. |
+| 7. Testing and evaluation | 64 automated tests. An evaluation script measures accuracy, speed, success and failure rates on a labelled dataset. |
 
 ## Results
 
@@ -104,7 +104,7 @@ Interactive docs at http://localhost:8000/docs.
 
 ```bash
 cd backend
-pytest                                   # 63 tests, about 25 seconds
+pytest                                   # 64 tests, about 20 seconds
 python scripts/make_dataset.py           # writes ../dataset
 python scripts/evaluate.py               # writes ../docs/evaluation.md
 LLM_PROVIDER=gemini python scripts/evaluate.py --report ../docs/evaluation_llm.md --json ../docs/evaluation_llm.json

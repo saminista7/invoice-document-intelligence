@@ -60,7 +60,25 @@ app.add_middleware(
 
 @app.get("/api/health")
 def health():
-    return {"status": "ok", "queue": jobs.backend_name(), "llm": settings.llm_provider}
+    return {
+        "status": "ok",
+        "queue": jobs.backend_name(),
+        "llm": settings.llm_provider,
+        "reset": settings.allow_reset,
+    }
+
+
+@app.post("/api/reset")
+def reset(session: Session = Depends(get_session)):
+    """Delete every document and its results. Only when ALLOW_RESET=true (demos)."""
+    if not settings.allow_reset:
+        raise HTTPException(403, "Reset is turned off")
+    docs = session.scalars(select(Document)).all()
+    for doc in docs:
+        Path(doc.stored_path).unlink(missing_ok=True)
+        session.delete(doc)
+    session.commit()
+    return {"deleted": len(docs)}
 
 
 # ------------------------------------------------------------------ documents

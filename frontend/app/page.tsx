@@ -13,6 +13,7 @@ export default function DocumentsPage() {
   const [uploading, setUploading] = useState(false);
   const [dragging, setDragging] = useState(false);
   const [error, setError] = useState("");
+  const [canReset, setCanReset] = useState(false);
   const input = useRef<HTMLInputElement>(null);
 
   const load = useCallback(async () => {
@@ -32,6 +33,22 @@ export default function DocumentsPage() {
   useEffect(() => {
     load();
   }, [load]);
+
+  useEffect(() => {
+    api<{ reset?: boolean }>("/api/health")
+      .then((h) => setCanReset(!!h.reset))
+      .catch(() => setCanReset(false));
+  }, []);
+
+  async function resetAll() {
+    if (!confirm("Delete every document and result?")) return;
+    try {
+      await api("/api/reset", { method: "POST" });
+      await load();
+    } catch (e) {
+      setError((e as Error).message);
+    }
+  }
 
   // Keep polling while anything is still in progress.
   const busy = docs.some((d) => d.status === "queued" || d.status === "processing");
@@ -69,7 +86,14 @@ export default function DocumentsPage() {
 
   return (
     <>
-      <h1>Documents</h1>
+      <div className="row" style={{ justifyContent: "space-between" }}>
+        <h1>Documents</h1>
+        {canReset && (
+          <button type="button" onClick={resetAll}>
+            Reset demo
+          </button>
+        )}
+      </div>
       {stats && (
         <div className="stats">
           <div className="stat"><b>{stats.documents}</b><span className="muted">documents</span></div>
