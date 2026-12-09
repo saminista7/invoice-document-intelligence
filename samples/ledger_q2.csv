@@ -1,0 +1,21 @@
+Invoice No,Invoice Date,Supplier,Customer,Subtotal,VAT,Total,Currency
+NW-2026-1020,2026-05-14,Greenleaf Catering Co,Unity Bank,2000.48,150.04,2150.52,BDT
+AX-2026-1021,2026-09-25,Harbor Electrical Works,Crescent Textiles,238.16,17.86,256.02,EUR
+INV-2026-1022,2026-07-20,Summit Cleaning Services,Lakeview School,53.52,8.03,61.55,GBP
+NW-2026-1023,2026-05-23,Greenleaf Catering Co,Pioneer Foods,345.4,34.54,379.94,USD
+BL-2026-1024,2026-02-16,Delta Packaging Industries,Kingsway Pharma,3695.76,184.79,3880.55,USD
+INV-2026-1025,2026-03-28,Riverbank Printing House,Care Guide Ltd,10723.88,536.19,11260.07,EUR
+BL-2026-1026,2026-01-14,Riverbank Printing House,Care Guide Ltd,3282.85,246.21,3529.06,BDT
+NW-2026-1027,2026-08-21,Bluefield Logistics,Pioneer Foods,333.36,25.0,358.36,GBP
+NW-2026-1028,2026-02-02,Bluefield Logistics,Pioneer Foods,8096.94,809.69,8906.63,GBP
+BL-2026-1029,2026-04-08,Northwind Office Supplies Ltd,Crescent Textiles,7230.73,723.07,7953.8,EUR
+INV-2026-1030,2026-02-20,Riverbank Printing House,Sunrise Hospital,4267.95,320.1,4588.05,EUR
+AX-2026-1031,2026-03-22,Riverbank Printing House,Metro Builders,1123.63,168.54,1292.17,BDT
+AX-2026-1032,2026-10-17,Northwind Office Supplies Ltd,Care Guide Ltd,5076.54,253.83,5330.37,GBP
+NW-2026-1033,2026-04-20,Apex IT Solutions,Unity Bank,14006.07,700.3,14706.37,BDT
+INV-2026-1034,2026-09-08,Northwind Office Supplies Ltd,Unity Bank,4024.99,402.5,4427.49,EUR
+AX-2026-1035,2026-08-31,Brightline Software Ltd,Sunrise Hospital,168.12,16.81,184.93,BDT
+NW-2026-1036,2026-02-12,Delta Packaging Industries,Sunrise Hospital,13869.18,2080.38,15949.56,EUR
+NW-2026-1037,2026-08-06,Summit Cleaning Services,Pioneer Foods,3239.34,485.9,3725.24,BDT
+INV-2026-1038,2026-04-15,Northwind Office Supplies Ltd,Lakeview School,8.92,0.89,9.81,GBP
+NW-2026-1039,2026-05-12,Riverbank Printing House,Pioneer Foods,965.32,48.27,1013.59,BDT

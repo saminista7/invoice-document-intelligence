@@ -1,0 +1,72 @@
+{
+  "documents": 53,
+  "success_rate": 1.0,
+  "failure_rate": 0.0,
+  "corrupt_files_rejected": "2/2",
+  "invoice_detection": "93/93",
+  "field_accuracy": {
+    "invoice_number": 1.0,
+    "invoice_date": 1.0,
+    "supplier_name": 1.0,
+    "customer_name": 1.0,
+    "subtotal": 1.0,
+    "tax": 1.0,
+    "total": 1.0,
+    "currency": 1.0
+  },
+  "overall_field_accuracy": 1.0,
+  "accuracy_by_kind": {
+    "scan_pdf": 1.0,
+    "pdf": 1.0,
+    "png": 1.0,
+    "jpg": 1.0,
+    "tiff": 1.0,
+    "xlsx": 1.0,
+    "csv": 1.0
+  },
+  "holdout_field_accuracy": {
+    "invoice_number": 1.0,
+    "invoice_date": 0.3333333333333333,
+    "supplier_name": 1.0,
+    "customer_name": 1.0,
+    "subtotal": 1.0,
+    "tax": 1.0,
+    "total": 1.0,
+    "currency": 1.0
+  },
+  "holdout_overall": 0.9166666666666666,
+  "holdout_invoices": 9,
+  "line_items_exact": 0.9811320754716981,
+  "validation_recall": 1.0,
+  "clean_invoices_flagged": 0.10227272727272728,
+  "cross_check_mismatches": 1,
+  "planted_ledger_mismatch_caught": true,
+  "seconds_mean": 8.207150458491666,
+  "seconds_median": 8.441450399986934,
+  "seconds_p95": 10.229352700000163,
+  "seconds_by_kind": {
+    "scan_pdf": 10.379166383339907,
+    "pdf": 6.177287716665887,
+    "png": 8.448694663632937,
+    "jpg": 8.724390850002237,
+    "tiff": 9.1252077249992,
+    "xlsx": 0.505001200013794,
+    "csv": 0.06409400000120513
+  },
+  "seconds_total": 434.9789743000583,
+  "pages": 53,
+  "extracted_by": {
+    "llm": 22,
+    "rules": 31,
+    "table": 40
+  },
+  "extractor": "gemini",
+  "errors_sample": [
+    "[held-out] holdout_01_scan_pdf.pdf invoice_date: expected '2026-06-03', got None",
+    "[held-out] holdout_02_png.png invoice_date: expected '2026-08-06', got None",
+    "[held-out] holdout_04_scan_pdf.pdf invoice_date: expected '2026-07-06', got None",
+    "[held-out] holdout_05_png.png invoice_date: expected '2026-05-11', got None",
+    "[held-out] holdout_07_scan_pdf.pdf invoice_date: expected '2026-08-31', got None",
+    "[held-out] holdout_08_png.png invoice_date: expected '2026-02-07', got None"
+  ]
+}
