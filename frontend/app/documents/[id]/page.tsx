@@ -112,7 +112,19 @@ function InvoiceEditor({ invoice, onSaved }: { invoice: Invoice; onSaved: () => 
       const original = invoice[f.key] === null ? "" : String(invoice[f.key]);
       if (values[f.key] === original) continue;
       const v = values[f.key].trim();
-      changes[f.key] = v === "" ? null : f.type === "number" ? Number(v) : v;
+      if (v === "") {
+        changes[f.key] = null;
+      } else if (f.type === "number") {
+        // People type "1,025.01"; Number() would turn that into NaN and save an empty value.
+        const n = Number(v.replace(/[,\s]/g, ""));
+        if (!Number.isFinite(n)) {
+          setError(`${f.label} must be a number`);
+          return;
+        }
+        changes[f.key] = n;
+      } else {
+        changes[f.key] = v;
+      }
     }
     if (!Object.keys(changes).length) return;
     setSaving(true);
