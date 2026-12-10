@@ -4,7 +4,8 @@ Upload invoices as PDFs, scans, photos, Excel sheets or CSV files. The system re
 pulls out the invoice data, checks the numbers, and flags anything a person should look at.
 Everything it finds is searchable, by keyword or by meaning.
 
-Built for the Care Guide AI Engineer assignment.
+Built for the Care Guide AI Engineer assignment. Walkthrough video:
+[Ahnaf_Samin_Care_Guide_Walkthrough.mp4](https://github.com/saminista7/invoice-document-intelligence/releases/download/v1.0/Ahnaf_Samin_Care_Guide_Walkthrough.mp4).
 
 ![Document review screen](docs/screenshots/review.png)
 
