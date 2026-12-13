@@ -9,6 +9,10 @@ Built for the Care Guide AI Engineer assignment. Walkthrough video:
 
 ![Document review screen](docs/screenshots/review.png)
 
+## Built with
+
+Python, FastAPI, Redis + RQ workers, PostgreSQL with pgvector, Tesseract OCR, Gemini or OpenAI for extraction, Next.js and TypeScript for the review UI, Docker Compose.
+
 ## What it does
 
 | Task | How |
